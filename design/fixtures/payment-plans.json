@@ -1,0 +1,240 @@
+{
+ "note": "Percentages and rounding follow the backend: libs/common/src/payment/payment-schedule.util.ts. Each amount is rounded to the paisa and the last one takes the remainder. The 100% upfront preset also exists in the backend and is left out on purpose, because the page promises payment in stages. Stage names are examples written for this kit, not backend data.",
+ "plans": [
+  {
+   "id": "two-halves",
+   "label": "Two halves",
+   "backendPreset": "50-50",
+   "percentages": [
+    50,
+    50
+   ],
+   "stages": 1
+  },
+  {
+   "id": "small-deposit",
+   "label": "Small deposit",
+   "backendPreset": "30-70",
+   "percentages": [
+    30,
+    70
+   ],
+   "stages": 1
+  },
+  {
+   "id": "three-parts",
+   "label": "Three parts",
+   "backendPreset": "30-40-30",
+   "percentages": [
+    30,
+    40,
+    30
+   ],
+   "stages": 2
+  },
+  {
+   "id": "four-equal",
+   "label": "Four equal parts",
+   "backendPreset": "25-25-25-25",
+   "percentages": [
+    25,
+    25,
+    25,
+    25
+   ],
+   "stages": 3
+  }
+ ],
+ "defaultPlan": "three-parts",
+ "services": [
+  {
+   "category": "webDevelopment",
+   "label": "Website or web app",
+   "stageNames": {
+    "1": [
+     "Finished site"
+    ],
+    "2": [
+     "Design",
+     "Finished site"
+    ],
+    "3": [
+     "Design",
+     "Working version",
+     "Finished site"
+    ]
+   }
+  },
+  {
+   "category": "ecommerce",
+   "label": "Online shop",
+   "stageNames": {
+    "1": [
+     "Finished shop"
+    ],
+    "2": [
+     "Design",
+     "Finished shop"
+    ],
+    "3": [
+     "Design",
+     "Working shop",
+     "Finished shop"
+    ]
+   }
+  },
+  {
+   "category": "design",
+   "label": "UI/UX design",
+   "stageNames": {
+    "1": [
+     "Finished screens"
+    ],
+    "2": [
+     "Wireframes",
+     "Finished screens"
+    ],
+    "3": [
+     "Wireframes",
+     "Visual design",
+     "Final files"
+    ]
+   }
+  },
+  {
+   "category": "branding",
+   "label": "Branding",
+   "stageNames": {
+    "1": [
+     "Final brand files"
+    ],
+    "2": [
+     "Directions",
+     "Final brand files"
+    ],
+    "3": [
+     "Directions",
+     "Chosen identity",
+     "Final brand files"
+    ]
+   }
+  },
+  {
+   "category": "marketing",
+   "label": "Marketing",
+   "stageNames": {
+    "1": [
+     "Finished campaign"
+    ],
+    "2": [
+     "Plan",
+     "Finished campaign"
+    ],
+    "3": [
+     "Plan",
+     "First campaign",
+     "Final report"
+    ]
+   }
+  },
+  {
+   "category": "seo",
+   "label": "SEO",
+   "stageNames": {
+    "1": [
+     "Finished work"
+    ],
+    "2": [
+     "Site review",
+     "Finished work"
+    ],
+    "3": [
+     "Site review",
+     "Page fixes",
+     "Final report"
+    ]
+   }
+  }
+ ],
+ "otherCategories": [
+  [
+   "mobileApp",
+   "Mobile app"
+  ],
+  [
+   "consulting",
+   "Consulting"
+  ],
+  [
+   "maintenance",
+   "Maintenance"
+  ],
+  [
+   "custom",
+   "Something else"
+  ]
+ ],
+ "genericStageNames": {
+  "1": [
+   "Finished work"
+  ],
+  "2": [
+   "First version",
+   "Finished work"
+  ],
+  "3": [
+   "Plan",
+   "First version",
+   "Finished work"
+  ]
+ },
+ "rounding": [
+  {
+   "amountPaise": 10000000,
+   "plan": "three-parts",
+   "expectedPaise": [
+    3000000,
+    4000000,
+    3000000
+   ]
+  },
+  {
+   "amountPaise": 9999900,
+   "plan": "four-equal",
+   "expectedPaise": [
+    2499975,
+    2499975,
+    2499975,
+    2499975
+   ]
+  },
+  {
+   "amountPaise": 3333333,
+   "plan": "three-parts",
+   "expectedPaise": [
+    1000000,
+    1333333,
+    1000000
+   ]
+  },
+  {
+   "amountPaise": 100,
+   "plan": "small-deposit",
+   "expectedPaise": [
+    30,
+    70
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "start": "2027-02-01",
+   "deadline": "2027-04-01",
+   "stages": 2,
+   "expected": [
+    "2027-03-03",
+    "2027-04-01"
+   ]
+  }
+ ]
+}
