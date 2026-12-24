@@ -193,7 +193,8 @@ A bird rising from a nest, in navy and teal.
 
 ### 18. Which colours? (needed)
 
-- [ ] Logo colours: navy and teal *(suggested)*: Matches your logo and PDFs
+- [ ] Deep Teal Studio *(suggested)*: Deep teal `#0B7169` for buttons and links, ink navy `#10283F` for text, soft white pages. See `design/COLOR-SYSTEM.md`
+- [ ] Logo colours: navy and teal: Matches the logo hex values. Retired, because those colours fail contrast
 - [ ] Navy, with a warm accent: Teal stays in the logo and marks success
 - [ ] Deep green and stone: A clear break from today
 - [ ] Show me new options: I propose three palettes
@@ -222,8 +223,8 @@ Each one is free and includes the ₹ sign.
 
 ### 21. Light or dark?
 
-- [ ] Light website. Portal with both *(suggested)*
-- [ ] Light everywhere
+- [ ] Light website. Portal with both
+- [ ] Light everywhere *(suggested)*: Deep Teal Studio is a light palette. Add a separate dark theme later, do not invert these colours
 - [ ] Dark everywhere
 - [ ] Both, everywhere
 - Other, or a note:

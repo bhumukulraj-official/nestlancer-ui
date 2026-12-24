@@ -9,6 +9,7 @@ You are in the `nestlancer-frontend` monorepo. This folder, `design/`, holds you
 | File | Use |
 |---|---|
 | `PROMPT.md` | This brief. It wins over anything else in the repo |
+| `COLOR-SYSTEM.md` | Deep Teal Studio colours. Use these. Do not reuse the old logo-hex palette |
 | `FILL-IN.md` | Facts and real projects from the owner. May still be blank |
 | `fixtures/payment-plans.json` | Payment splits, stage names, and test cases with expected results |
 | `fixtures/blog-posts.json`, `fixtures/blog-images/` | All 110 blog posts and their images |
@@ -22,9 +23,9 @@ You are in the `nestlancer-frontend` monorepo. This folder, `design/`, holds you
 **Stop for approval exactly once: after the first screen (stage 3).** At every other choice, decide, write the decision and reason in `design/DECISIONS.md`, and continue. After approval, work to the end without stopping.
 
 1. **Set up.** Create branch `redesign`. Run `pnpm install --filter "@nestlancer/landing..."` and `pnpm --filter @nestlancer/landing dev` (port 9020). Make sure you can open pages in a browser and take screenshots. If you cannot, say so now: this work cannot be judged from code. Look at every image in `refs/`.
-2. **Write down the system.** Create `design/DESIGN.md` from section 4 and `design/COPY.md` from sections 3 and 6. Read the headings in `COPY.md` alone, in order: they must tell the whole story.
-3. **Build the first screen of the home page**, with the header and the working project file (section 5). Take screenshots at 1440 and 390 px, in light and dark. Look at them, fix what is wrong, and repeat. **STOP.** Show me the four screenshots and up to three choices you are unsure about.
-4. **Build everything else** in section 6, one page at a time. Look at each page at 1440 and 390 px, in both themes, before you start the next.
+2. **Write down the system.** Create `design/DESIGN.md` from section 4 and `COLOR-SYSTEM.md`, and `design/COPY.md` from sections 3 and 6. Read the headings in `COPY.md` alone, in order: they must tell the whole story.
+3. **Build the first screen of the home page**, with the header and the working project file (section 5). Take screenshots at 1440 and 390 px. Look at them, fix what is wrong, and repeat. **STOP.** Show me the two screenshots and up to three choices you are unsure about.
+4. **Build everything else** in section 6, one page at a time. Look at each page at 1440 and 390 px before you start the next.
 5. **Get a second opinion.** Give the screenshots, and nothing else, to a fresh subagent. If you cannot start one, clear your notes and review only the images. It answers: What is this, who is it for, what should I do? What did the eye go to first? Which section could sit on any other studio's site? Which section is weakest? Rank problems P0 (broken) to P3 (polish). Fix all P0 and P1 and the top three P2. Do this twice.
 6. **Pass the checks** in section 7 and write `design/HANDOFF.md` (section 8).
 
@@ -88,6 +89,7 @@ When a fact is missing, remove the sentence from the page and add it to `design/
 - **truelancer.com** (no screenshot: it blocks automated browsers). Take: it says plainly at the top what you can do there. Leave: everything about a marketplace.
 - **The owner dislikes upwork.com.** Avoid rows of people cards, hourly rates, logo walls, category grids and "Get started" buttons.
 - **The current site** (`refs/current-site-*.jpg`) is what we are leaving: a centred headline with gradient text, blurred colour clouds, rounded cards in rows, tiny uppercase labels.
+- **The last colour scheme** is also what we are leaving: indigo navy `#272A7A` buttons, logo teal `#16B6A5` used only for approved marks, and a dark theme made by inverting those colours. Use Deep Teal Studio instead.
 
 Take principles, not layouts. Nobody should be able to tell which sites were used.
 
@@ -95,33 +97,44 @@ Take principles, not layouts. Nobody should be able to tell which sites were use
 
 ## 4. The design
 
-**The idea: the site is a project file.** A client's project is one document that grows: a brief, a quote, stages, approvals, payments. The site looks like that document. A single vertical line, **the stage line**, runs through it. Each point on the line is hollow until something is approved, then it fills with teal.
+**The idea: the site is a project file.** A client's project is one document that grows: a brief, a quote, stages, approvals, payments. The site looks like that document. A single vertical line, **the stage line**, runs through it. Each point on the line is hollow until something is approved, then it fills with success green.
 
-This gives the whole site one rule: **teal means approved or paid, and nothing else.** Apart from the logo, it is never decoration and never a button.
+Colour follows `COLOR-SYSTEM.md` (Deep Teal Studio). The old palette, taken from the logo hex values, is retired.
+
+This gives the whole site two colour rules:
+- **Teal is for action:** primary buttons, links, focus, the current page, and control borders.
+- **Success green is for approved or paid.** Teal is not a status colour.
 
 ### Colour
 
-These come from the logo. Contrast has been measured.
+The site is light. Use these tokens. Contrast has been measured. Put them in CSS custom properties; do not scatter the hex values through components.
 
-| Job | Light | Dark |
+| Job | Token | Value |
 |---|---|---|
-| Page | `#F3F5F9` | `#0F1024` |
-| Sheet (the paper of the file) | `#FFFFFF` | `#1A1C3A` |
-| Text | `#14152E` | `#F1F3FA` |
-| Quiet text | `#555873` | `#A9AEC9` |
-| Decorative rules | `#D3D7E3` | `#34375C` |
-| Borders of fields and controls | `#7F849E` | `#777CA3` |
-| Main button | `#272A7A` with white text | `#F1F3FA` with `#14152E` text |
-| Links | `#272A7A`, underlined | `#B9BEFF`, underlined |
-| Approved or paid: shapes only | `#16B6A5` | `#2BC9B7` |
-| Approved or paid: text | `#0B6F65` | `#2BC9B7` |
-| Waiting for you | `#8A5200` | `#F2B45C` |
-| Error | `#B3261E` | `#FF9A90` |
+| Page | `surface-page` | `#F7F9FB` |
+| Sheet, header, cards | `surface-card` | `#FFFFFF` |
+| Text, navy bands, footer | `text-primary` | `#10283F` |
+| Quiet text | `text-secondary` | `#425466` |
+| Decorative rules | `border-decorative` | `#D8E3EA` |
+| Field and control borders, focus | `border-control`, `focus-ring` | `#0B7169` |
+| Main button | `brand-primary` with white text | `#0B7169` |
+| Main button hover | `brand-primary-hover` with white text | `#085A54` |
+| Links | `brand-primary`, underlined | `#0B7169` |
+| Approved or paid | success text / background | `#13734F` on `#E6F5EE` |
+| Waiting for you | warning text / background | `#875400` on `#FFF4D6` |
+| Error | danger text / background | `#B42318` on `#FEF3F2` |
+| Pending | quiet text on page | `#425466` on `#F7F9FB` |
 
-- Logo teal on white is only 2.5:1, so it can never be text on a light background, and white text can never sit on it.
-- Logo navy disappears on the dark page, so dark mode uses a paper-coloured button.
-- One full-width section on the home page is solid `#272A7A`, in both themes. Text on it is white.
+- Most of the page is navy text on soft white or white. Teal is reserved for action and emphasis.
+- Secondary buttons: white or transparent fill, navy text, visible navy outline. Sign in is secondary.
+- White text on `#0B7169` is 5.87:1. `#0B7169` on white is 5.87:1. Both pass.
+- `#0B7169` on `#10283F` is only 2.56:1. A teal-filled button on a navy band or footer needs a light ring or outline that meets 3:1, or use a white button there.
+- Mist `#D8E3EA` is only for decoration. It is too faint to be the only edge of a field or button.
+- One full-width section on the home page is solid `#10283F`. Text on it is white. Links on it are white and underlined.
+- The footer is `#10283F` with light text. Focus rings on navy are white, or a two-colour ring.
 - Never show a status by colour alone. Always add a word.
+- Do not invent a dark theme. Do not invert these colours.
+- Do not use the old hex values `#272A7A`, `#16B6A5`, `#14152E`, `#F3F5F9` or `#0B6F65` in the interface. The logo files may still contain them.
 
 ### Type
 
@@ -140,11 +153,11 @@ One family: **Schibsted Grotesk**, variable, 400 to 900. No second font and no m
 - Medium density: generous space between sections (96 to 160 px on desktop, 64 to 88 on a phone), close spacing inside a sheet.
 - No two neighbouring sections share a layout. Never place three matching cards in a row.
 - Drawn interface panels show believable content in real HTML text. Never use an image of text.
-- Icons only where they do a job, such as menu, close, theme and show password.
+- Icons only where they do a job, such as menu, close and show password.
 
 ### Logo
 
-Use `public/logos/logo-full-light.svg` on light and `logo-full-dark.svg` on dark. On narrow phones, use the `logo-icon-*` files. Do not redraw, recolour or animate it, and do not turn the nest into a theme for the rest of the site.
+Use `public/logos/logo-full-light.svg` on the white header. On the navy footer, use `logo-full-dark.svg` if it stays readable. On narrow phones, use the matching `logo-icon-*` file. Do not redraw, recolour or animate it, and do not turn the nest into a theme for the rest of the site. The interface colours come from `COLOR-SYSTEM.md`, even where they differ from the logo hex.
 
 ### Movement
 
@@ -162,7 +175,7 @@ The first screen is a working tool. The visitor fills in four short fields on th
 ```text
 DESKTOP 1440
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ logo      Services  Work  How it works  Blog  About   ◐  Sign in  [Write your brief] │
+│ logo      Services  Work  How it works  Blog  About      Sign in  [Write your brief] │
 ├───────────────────────────────────┬──────────────────────────────────────┤
 │                                   │  Example plan                        │
 │ Websites, shops and brands,       │  Online shop for a bakery            │
@@ -181,7 +194,7 @@ DESKTOP 1440
 └───────────────────────────────────┴──────────────────────────────────────┘
 
 PHONE 390
-  logo-icon                    ◐  Menu
+  logo-icon                         Menu
   Headline, three or four lines
   One sentence
   [ What do you want to make?      ]
@@ -219,7 +232,7 @@ Seven sections, each with one job:
 1. **First screen: what this is.** "Websites, shops and brands, built in stages you approve." Below it: "Tell us what you want made. We send one quote, split into stages. You pay a deposit to start, then review each finished stage before the next payment opens." Then the project file.
 2. **What we make.** "What we can make for you." Five full-width sheets that slide over each other as you scroll: Websites and web apps, Online shops, UI/UX design, Branding, Marketing and SEO. Each sheet: a sentence on when you need it, what you receive as a short list, and a drawing that suits that service. Every drawing is different. On a phone they are a plain list without stacking.
 3. **One project, start to finish.** "What it looks like once we start." The dense screen: one large project file, labelled "Sample project", part-way through. One stage approved, one waiting for the client with files, "6 days left to review", "Approve" and "Ask for changes", a short chat with the person building it, and the next payment closed with its reason. The buttons are drawn as part of the picture and do not take focus.
-4. **The rule.** Solid navy, almost empty, one sentence: "The next payment opens only after you approve the work." Beneath it, small: "You have 7 days to review each stage. If we hear nothing, it counts as approved."
+4. **The rule.** Solid `#10283F`, almost empty, one white sentence: "The next payment opens only after you approve the work." Beneath it, small and light: "You have 7 days to review each stage. If we hear nothing, it counts as approved."
 5. **Work.** "Projects we have built", if `FILL-IN.md` has real ones. Show one large project as a timeline, and others smaller. If there are none, use the heading "How a project unfolds" and one sample project with a visible label.
 6. **Questions.** Four, already open, in two uneven columns. No accordion.
    - "What will it cost?" "There is no price list, because no two projects match. Describe yours and we send a quote. You pay nothing until you accept it."
@@ -294,7 +307,7 @@ In this static build, a small bar at the bottom of these pages and `/start` swit
 - `/terms` and `/privacy`: take the text from `apps/web/src/app/(public)/terms` and `privacy`. Design them for reading. If the text contradicts section 2, do not rewrite it. Note it in `NEEDS.md`.
 - Page not found, and something went wrong. Both offer a way on.
 - `/design-index` (preview only): links to every page and every state, so the owner can review it all in one place.
-- Header and footer. The footer has real links only, plus Contact. No social icons until there are addresses.
+- Header and footer. The header is a white bar: navy wordmark and navigation, one teal **Write your brief** button. Mark the current page with `aria-current="page"` and an underline, not colour alone. The footer is navy `#10283F` with light text, real links only, plus Contact. No social icons until there are addresses.
 - A new sharing image (1200 × 630) made from the first screen. The current one says "Escrow" and must go.
 
 ### Rules for every form
@@ -309,11 +322,11 @@ Look at the page before you say something is done. Report a table with check, ta
 
 - **Phone.** Designed for 390 px, not squeezed. Nothing scrolls sideways at 320 px. Touch targets at least 44 px, main buttons 48 px. Nothing depends on hover.
 - **Accessibility.** WCAG 2.2 AA. Text 4.5:1, control borders 3:1. Everything works by keyboard with a visible focus ring. The headings make a sensible outline.
-- **Both themes.** Every page and state, by eye. No flash of the wrong theme on load. Check the logo in dark.
+- **Light theme.** Every page and state, by eye. Check the logo on the white header and on the navy footer.
 - **Reduced motion, and no JavaScript.** The page is complete, not blank.
 - **Speed**, on a production build with Lighthouse in mobile mode: LCP 2.5 s or less, layout shift 0.1 or less, total blocking time 200 ms or less. At most 200 KB of JavaScript (compressed) on the home page, or explain why not.
-- **Audit.** For each page: `mkdir -p design/runs/home && cd design/runs/home && node ../../audit.mjs http://localhost:9020/ light`, then again with `dark` after you save the screenshots under another name. Fix every FAIL. Ignore the `default-purple` warning: it fires on the logo navy, which is intended. Treat every other WARN as a question, and answer it in `DECISIONS.md`.
-- **Truth.** Search the built pages for `escrow`, `NEED:`, `lorem`, `₹59,000`, `HealthTech`, `MedCorp`, `freelancer`. The blog may contain some of these words. No other page may.
+- **Audit.** For each page: `mkdir -p design/runs/home && cd design/runs/home && node ../../audit.mjs http://localhost:9020/ light`. Fix every FAIL. Treat every WARN as a question, and answer it in `DECISIONS.md`.
+- **Truth.** Search the built pages for `escrow`, `NEED:`, `lorem`, `₹59,000`, `HealthTech`, `MedCorp`, `freelancer`, `#272A7A`, `#16B6A5`, `#14152E`, `#F3F5F9`, `#0B6F65`. The blog may contain some of these words. No other page may use the old colour hex values.
 - **Code.** `pnpm --filter @nestlancer/landing type-check`, `lint` and `build` pass, along with the tests for the plan calculation.
 - **The last question.** Cover the logo. Could this be another studio's site? If yes, find the section that makes it so, and change it.
 
@@ -323,7 +336,7 @@ Look at the page before you say something is done. Report a table with check, ta
 
 Write `design/HANDOFF.md`:
 
-1. The address of `/design-index` and screenshots of every page at 1440 and 390 px in both themes.
+1. The address of `/design-index` and screenshots of every page at 1440 and 390 px.
 2. What is still missing from the owner, from `NEEDS.md`.
 3. What to do when the backend is connected:
    - The original redirect list from `middleware.ts`, and which app each page should finally live in. The sign-in pages currently belong to `apps/web`.
